@@ -1,0 +1,223 @@
+<svg width="1200" height="540" viewBox="0 0 1200 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1200" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <linearGradient id="pipeGrad" x1="150" y1="0" x2="1050" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2864F0" />
+      <stop offset="50%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <pattern id="archGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#2864F0" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+
+    <clipPath id="archClip">
+      <rect width="1200" height="540" rx="18" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      fill: #60A5FA;
+      letter-spacing: 1.8px;
+    }
+    .headline {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      fill: #FFFFFF;
+    }
+    .subcopy {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      fill: #94A3B8;
+    }
+    .pill-txt {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: #E2E8F0;
+    }
+    .node-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      fill: #FFFFFF;
+    }
+    .node-sub {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      fill: #94A3B8;
+    }
+    .trace-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      fill: #60A5FA;
+    }
+    .trace-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .trace-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #F8FAFC;
+    }
+    .trace-desc {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      fill: #94A3B8;
+    }
+
+    /* Sequential 8s Highlight Cycle */
+    .step-box {
+      animation: activeCycle 8s ease-in-out infinite;
+    }
+    .s1 { animation-delay: 0s; }
+    .s2 { animation-delay: 2s; }
+    .s3 { animation-delay: 4s; }
+    .s4 { animation-delay: 6s; }
+
+    .pipe-pulse {
+      stroke-dasharray: 140 860;
+      stroke-dashoffset: 1000;
+      animation: pipeMove 8s linear infinite;
+    }
+
+    .live-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes activeCycle {
+      0%, 22% {
+        stroke: #60A5FA;
+        stroke-opacity: 0.95;
+        fill-opacity: 0.95;
+      }
+      26%, 100% {
+        stroke: #1E293B;
+        stroke-opacity: 0.9;
+        fill-opacity: 0.45;
+      }
+    }
+
+    @keyframes pipeMove {
+      0% { stroke-dashoffset: 1000; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+  </style>
+
+  <g clip-path="url(#archClip)">
+    <rect width="1200" height="540" fill="url(#cardBg)" />
+    <rect width="1200" height="540" fill="url(#archGrid)" />
+
+    <!-- Header Section -->
+    <text x="44" y="46" class="eyebrow">LIVE TRACE • CHECKOUT &amp; BID LIFECYCLE</text>
+    <text x="44" y="80" class="headline">Good apps feel calm because you can see them working.</text>
+    <text x="44" y="106" class="subcopy">Reactive state machines, pure domain layers &amp; offline-first sync engines with 99.9% crash-free stability.</text>
+
+    <!-- Status Pills (Top Right) -->
+    <rect x="820" y="34" width="174" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1" />
+    <circle class="live-dot" cx="838" cy="48" r="4" fill="#22C55E" />
+    <text x="850" y="52" class="pill-txt">16ms • 60 FPS Target</text>
+
+    <rect x="1006" y="34" width="150" height="28" rx="14" fill="#2864F0" fill-opacity="0.18" stroke="#2864F0" stroke-opacity="0.6" stroke-width="1" />
+    <circle class="live-dot" cx="1024" cy="48" r="4" fill="#60A5FA" />
+    <text x="1036" y="52" class="pill-txt">Healthy • 42ms</text>
+
+    <!-- Divider -->
+    <line x1="44" y1="126" x2="1156" y2="126" stroke="#1E293B" stroke-width="1" />
+
+    <!-- Pipeline Connector Line -->
+    <line x1="175" y1="184" x2="1025" y2="184" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+    <line class="pipe-pulse" x1="175" y1="184" x2="1025" y2="184" stroke="url(#pipeGrad)" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- 4 Pipeline Nodes -->
+    <!-- Node 1 -->
+    <g>
+      <rect class="step-box s1" x="65" y="146" width="220" height="76" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.8" />
+      <text x="175" y="179" text-anchor="middle" class="node-title">01. UI / VIEW</text>
+      <text x="175" y="201" text-anchor="middle" class="node-sub">Flutter Widgets</text>
+    </g>
+
+    <!-- Node 2 -->
+    <g>
+      <rect class="step-box s2" x="348" y="146" width="220" height="76" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.8" />
+      <text x="458" y="179" text-anchor="middle" class="node-title">02. BLOC</text>
+      <text x="458" y="201" text-anchor="middle" class="node-sub">Reactive State Machine</text>
+    </g>
+
+    <!-- Node 3 -->
+    <g>
+      <rect class="step-box s3" x="632" y="146" width="220" height="76" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.8" />
+      <text x="742" y="179" text-anchor="middle" class="node-title">03. DOMAIN</text>
+      <text x="742" y="201" text-anchor="middle" class="node-sub">Use Cases &amp; SOLID</text>
+    </g>
+
+    <!-- Node 4 -->
+    <g>
+      <rect class="step-box s4" x="915" y="146" width="220" height="76" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.8" />
+      <text x="1025" y="179" text-anchor="middle" class="node-title">04. DATA &amp; DB</text>
+      <text x="1025" y="201" text-anchor="middle" class="node-sub">WebSockets, API &amp; SQLite</text>
+    </g>
+
+    <!-- Trace Rows -->
+    <!-- Row 1 -->
+    <g>
+      <rect class="step-box s1" x="44" y="246" width="1112" height="60" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+      <text x="64" y="280" class="trace-time">00.00s</text>
+      <rect x="128" y="264" width="98" height="22" rx="6" fill="#2864F0" fill-opacity="0.2" stroke="#2864F0" stroke-opacity="0.5" />
+      <text x="177" y="279" text-anchor="middle" class="trace-badge" fill="#60A5FA">USER EVENT</text>
+      <text x="246" y="272" class="trace-title">PlaceBidEvent(auctionId: 104, amount: $2,500)</text>
+      <text x="246" y="292" class="trace-desc">User taps CTA in UI. Zero business logic in widgets; dispatches event to Bloc stream.</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g>
+      <rect class="step-box s2" x="44" y="316" width="1112" height="60" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+      <text x="64" y="350" class="trace-time">00.02s</text>
+      <rect x="128" y="334" width="98" height="22" rx="6" fill="#6366F1" fill-opacity="0.2" stroke="#6366F1" stroke-opacity="0.5" />
+      <text x="177" y="349" text-anchor="middle" class="trace-badge" fill="#A5B4FC">BLOC STATE</text>
+      <text x="246" y="342" class="trace-title">emit(AuctionBidInProgress()) • Optimistic UI Loading</text>
+      <text x="246" y="362" class="trace-desc">Bloc intercepts event, locks concurrent triggers, and delegates execution to Domain.</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g>
+      <rect class="step-box s3" x="44" y="386" width="1112" height="60" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+      <text x="64" y="420" class="trace-time">00.04s</text>
+      <rect x="128" y="404" width="98" height="22" rx="6" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-opacity="0.5" />
+      <text x="177" y="419" text-anchor="middle" class="trace-badge" fill="#6EE7B7">USE CASE</text>
+      <text x="246" y="412" class="trace-title">PlaceBidUseCase.call() • Pure Dart Business Invariant Check</text>
+      <text x="246" y="432" class="trace-desc">Independent business validation passes with zero Flutter or device dependencies.</text>
+    </g>
+
+    <!-- Row 4 -->
+    <g>
+      <rect class="step-box s4" x="44" y="456" width="1112" height="60" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+      <text x="64" y="490" class="trace-time">00.08s</text>
+      <rect x="128" y="474" width="98" height="22" rx="6" fill="#A855F7" fill-opacity="0.2" stroke="#A855F7" stroke-opacity="0.5" />
+      <text x="177" y="489" text-anchor="middle" class="trace-badge" fill="#D8B4FE">API &amp; CACHE</text>
+      <text x="246" y="482" class="trace-title">WebSocket emit (42ms) + SQLite Local Sync Fallback</text>
+      <text x="246" y="502" class="trace-desc">Bid propagated to real-time cluster. Offline cache updated. 200 OK returned.</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="538.5" rx="17.5" fill="none" stroke="#2864F0" stroke-opacity="0.3" stroke-width="1.5" />
+  </g>
+</svg>
