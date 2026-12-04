@@ -1,0 +1,202 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="55%" stop-color="#0D1426" />
+      <stop offset="100%" stop-color="#111F42" />
+    </linearGradient>
+
+    <!-- Brand Glow -->
+    <radialGradient id="logoGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2864F0" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#2864F0" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#2864F0" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Accent Line Gradient -->
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2864F0" stop-opacity="0" />
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#2864F0" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2864F0" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+
+    <!-- Clip for Rounded Container -->
+    <clipPath id="cardClip">
+      <rect width="1200" height="300" rx="16" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      fill: #FFFFFF;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 600;
+      fill: #60A5FA;
+    }
+    .meta {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      fill: #94A3B8;
+    }
+    .pill-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #E2E8F0;
+    }
+
+    /* Logo Path Draw + Fill Fade */
+    .logo-stroke {
+      stroke: #60A5FA;
+      stroke-width: 3;
+      fill: #2864F0;
+      fill-opacity: 0;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLogo 2.2s ease-out forwards, pulseLogo 4s ease-in-out 2.2s infinite;
+    }
+
+    /* Orbiting Ring */
+    .orbit {
+      transform-origin: 170px 150px;
+      animation: spin 18s linear infinite;
+    }
+    .orbit-reverse {
+      transform-origin: 170px 150px;
+      animation: spinReverse 24s linear infinite;
+    }
+
+    /* Status Dot Pulse */
+    .status-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    /* Signal Wave Flow */
+    .wave-flow {
+      stroke-dasharray: 220 980;
+      stroke-dashoffset: 1200;
+      animation: flowWave 6s linear infinite;
+    }
+    .wave-flow-2 {
+      stroke-dasharray: 160 1040;
+      stroke-dashoffset: 1200;
+      animation: flowWave 8s linear 1.5s infinite;
+    }
+
+    /* Subtle Text Entrance */
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.9s ease-out 0.3s forwards;
+    }
+    .fade-up-2 {
+      opacity: 0;
+      animation: fadeUp 0.9s ease-out 0.55s forwards;
+    }
+    .fade-up-3 {
+      opacity: 0;
+      animation: fadeUp 0.9s ease-out 0.8s forwards;
+    }
+
+    @keyframes drawLogo {
+      0% { stroke-dashoffset: 1200; fill-opacity: 0; }
+      70% { stroke-dashoffset: 0; fill-opacity: 0.2; }
+      100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0.4; }
+    }
+    @keyframes pulseLogo {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(40, 100, 240, 0.45)); }
+      50% { filter: drop-shadow(0 0 16px rgba(96, 165, 250, 0.85)); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @keyframes flowWave {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base Background & Grid -->
+    <rect width="1200" height="300" fill="url(#bgGrad)" />
+    <rect width="1200" height="300" fill="url(#grid)" />
+
+    <!-- Ambient Glow behind Logo -->
+    <circle cx="170" cy="150" r="145" fill="url(#logoGlow)" />
+
+    <!-- Animated Signal Waves -->
+    <path d="M 0 245 Q 300 205 600 245 T 1200 230" fill="none" stroke="#2864F0" stroke-opacity="0.18" stroke-width="1.5" />
+    <path class="wave-flow" d="M 0 245 Q 300 205 600 245 T 1200 230" fill="none" stroke="url(#waveGrad)" stroke-width="2.5" stroke-linecap="round" />
+
+    <path d="M 0 265 Q 350 290 700 255 T 1200 270" fill="none" stroke="#60A5FA" stroke-opacity="0.12" stroke-width="1" />
+    <path class="wave-flow-2" d="M 0 265 Q 350 290 700 255 T 1200 270" fill="none" stroke="#2864F0" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Orbiting Architecture Rings around Logo -->
+    <circle class="orbit" cx="170" cy="150" r="96" fill="none" stroke="#2864F0" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="14 10 4 10" />
+    <circle class="orbit-reverse" cx="170" cy="150" r="112" fill="none" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 14" />
+
+    <!-- Logo Container Badge -->
+    <rect x="92" y="72" width="156" height="156" rx="30" fill="#0D1117" fill-opacity="0.85" stroke="#2864F0" stroke-opacity="0.45" stroke-width="1.5" />
+
+    <!-- Eslam Saleh Official Geometric Logo -->
+    <g transform="translate(105, 85) scale(0.6)">
+      <path class="logo-stroke" d="M46.8 28.8H95.4V54H54V95.4H108V46.8L126 28.8H187.2V54H133.2V95.4H169.2L187.2 113.4V169.2L169.2 187.2H108V162H162V120.6H54V162H95.4V187.2H28.8V46.8L46.8 28.8Z" />
+    </g>
+
+    <!-- Text Content -->
+    <g class="fade-up">
+      <!-- Status Pill -->
+      <rect x="310" y="54" width="286" height="28" rx="14" fill="#2864F0" fill-opacity="0.16" stroke="#2864F0" stroke-opacity="0.45" stroke-width="1" />
+      <circle class="status-dot" cx="328" cy="68" r="4.5" fill="#22C55E" style="transform-origin: 328px 68px;" />
+      <text x="342" y="72" class="pill-text">Lead Flutter Dev @ i-Friend</text>
+    </g>
+
+    <g class="fade-up-2">
+      <text x="310" y="132" class="title">Eslam Saleh</text>
+      <text x="310" y="168" class="subtitle">Senior Flutter Developer • Mobile App Architect • Backend Engineer</text>
+    </g>
+
+    <g class="fade-up-3">
+      <!-- Highlights Chips -->
+      <rect x="310" y="194" width="142" height="30" rx="8" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1" />
+      <text x="326" y="214" class="pill-text">⚡ 6+ Years Exp</text>
+
+      <rect x="464" y="194" width="174" height="30" rx="8" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1" />
+      <text x="480" y="214" class="pill-text">📱 10K+ Downloads</text>
+
+      <rect x="650" y="194" width="186" height="30" rx="8" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1" />
+      <text x="666" y="214" class="pill-text">🏗️ Clean Architecture</text>
+
+      <rect x="848" y="194" width="166" height="30" rx="8" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1" />
+      <text x="864" y="214" class="pill-text">🚀 13+ Live Apps</text>
+    </g>
+
+    <!-- Subtle Outer Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="15.5" fill="none" stroke="#2864F0" stroke-opacity="0.3" stroke-width="1.5" />
+  </g>
+</svg>
